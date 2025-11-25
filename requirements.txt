@@ -1,0 +1,6 @@
+langchain==0.3.13
+langchain-openai==0.3.0
+langchain-mcp-adapters==0.1.2
+langgraph==0.2.63
+python-dotenv==1.0.0
+mcp>=1.7
