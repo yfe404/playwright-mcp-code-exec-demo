@@ -1,15 +1,17 @@
 # Code Execution with MCP (Anthropic) — Web Scraping Case Study
 
-This repo is a minimal repro of Anthropic’s “Code Execution with MCP” pattern on a simple web-scraping task. We compare:
-- **Baseline:** ReAct-style agent calling Playwright MCP tools directly.
-- **Code-Execution:** Model writes TypeScript once; Playwright MCP runs it outside the model; only final JSON returns.
+This repo is a minimal reproduction of the ideas in Anthropic’s article [“Code Execution with MCP”](https://www.anthropic.com/engineering/code-execution-with-mcp). The article highlights two inefficiencies with direct tool calls:
+- Tool definitions bloat context (loading everything upfront).
+- Intermediate tool results flow through the model and get replayed each turn.
 
-### Task (same for both)
+The proposed fix is to have the model write code once and run it outside the model, keeping intermediate data out of the context window. We apply that pattern to a simple scraping task to show the token/time/cost impact.
+
+### Task (same for both approaches)
 Scrape the Science Fiction category on https://books.toscrape.com and return JSON with `title`, `price`, `product_url` (limit 20).
 
 ### What the model sees
-- **Baseline:** Sees every tool output in chat history (including DOM-derived responses). Robust, but context (and tokens) grow each turn.
-- **Code-Execution:** Sees only the system prompt + task. It **does not** see DOM/tool outputs; intermediate data stays out of the model. Efficient, but if selectors are wrong, it won’t self-correct unless you add a small recon step.
+- **Baseline (direct tools):** Sees every tool output in chat history (DOM-derived responses included). Robust, but context and tokens grow each turn.
+- **Code-Execution:** Sees only the system prompt + task. It does **not** see DOM/tool outputs; intermediate data stays out of the model. Efficient, but selector/navigation discovery is heuristic unless you add a small recon step (not included here).
 
 ### Results (books.toscrape Sci‑Fi)
 - Baseline: 64,397 tokens; 37.0s; $0.2157; 3 turns; 16 books.
