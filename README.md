@@ -9,7 +9,7 @@ Scrape the Science Fiction category on https://books.toscrape.com and return JSO
 - Requires Node 20+ and Python 3.11.
 - Copy `.env.example` to `.env` and set `OPENROUTER_API_KEY`.
 
-Install deps:
+If you prefer running locally (without Docker), install deps:
 ```bash
 npm install
 pip3 install --no-cache-dir -r requirements.txt
